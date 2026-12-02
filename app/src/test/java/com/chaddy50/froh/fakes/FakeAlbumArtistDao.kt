@@ -76,11 +76,8 @@ class FakeAlbumArtistDao(
     }
 
     override suspend fun delete(albumArtist: AlbumArtist) = Unit
-    override fun getNumberOfAlbumArtists(): Flow<Int> =
-        albumArtists.map { it.size }
     override fun getAlbumsForArtist(artistId: Long): Flow<List<AlbumArtist>> =
         albumArtists.map { list -> list.filter { it.id == artistId } }
-    override fun getAllAlbumArtists(): Flow<List<AlbumArtist>> = albumArtists
 
     override suspend fun getAlbumArtistsWithoutPortrait(): List<AlbumArtist> =
         albumArtists.value.filter { it.portraitPath == null }

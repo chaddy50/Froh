@@ -15,8 +15,6 @@ class FakeAlbumDao(
     override fun getAlbumById(id: Long): Flow<Album?> =
         albums.map { list -> list.find { it.id == id } }
 
-    override fun getAllAlbums(): Flow<List<Album>> = albums
-
     override fun getAlbumsForArtist(artistId: Long, shouldSortByCatalogueSortIndex: Boolean): Flow<List<Album>> =
         albums.map { list -> list.filter { it.artistId == artistId } }
 

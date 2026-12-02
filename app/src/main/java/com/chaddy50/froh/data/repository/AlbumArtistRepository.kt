@@ -26,10 +26,6 @@ class AlbumArtistRepository(
         albumArtistDao.delete(albumArtist)
     }
 
-    fun getNumberOfAlbumArtists() = albumArtistDao.getNumberOfAlbumArtists()
-
-    fun getAllAlbumArtists(): Flow<List<AlbumArtist>> = albumArtistDao.getAllAlbumArtists()
-
     fun getAlbumArtistName(albumArtistId: Long) = albumArtistDao.getAlbumArtistName(albumArtistId)
 
     fun getAlbumArtistById(albumArtistId: Long) = albumArtistDao.getAlbumArtistById(albumArtistId)
