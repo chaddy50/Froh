@@ -20,8 +20,6 @@ class AlbumRepository(private val albumDao: AlbumDao) : IAlbumRepository {
         albumDao.delete(album)
     }
 
-    fun getAllAlbums() = albumDao.getAllAlbums()
-
     fun getAlbumsForArtist(
         albumArtistId: Long,
         shouldSortByCatalogueSortIndex: Boolean,

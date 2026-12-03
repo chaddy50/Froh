@@ -21,9 +21,6 @@ interface AlbumArtistDao {
     @Delete
     suspend fun delete(albumArtist: AlbumArtist)
 
-    @Query("SELECT COUNT(*) FROM albumArtists")
-    fun getNumberOfAlbumArtists(): Flow<Int>
-
     @Query("SELECT * FROM albumArtists WHERE id = :artistId")
     fun getAlbumsForArtist(artistId: Long): Flow<List<AlbumArtist>>
 
@@ -34,9 +31,6 @@ interface AlbumArtistDao {
         ORDER BY albumArtists.sortName
     """)
     fun getAlbumArtistsForGenreIds(genreIds: List<Long>): Flow<List<AlbumArtist>>
-
-    @Query("SELECT * FROM albumArtists ORDER BY sortName ASC")
-    fun getAllAlbumArtists(): Flow<List<AlbumArtist>>
 
     @Query("SELECT * FROM albumArtists WHERE name = :albumArtistName LIMIT 1")
     fun getAlbumArtistByName(albumArtistName: String): AlbumArtist?
